@@ -1,0 +1,238 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Papers";
+const description = "Peer-reviewed research papers and conference publications.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="pageHead">
+    <h1>Publications</h1>
+    <p class="sub">
+      Research papers focused on applied machine learning in healthcare and safety-focused location intelligence.
+    </p>
+  </header>
+
+  <section class="grid">
+    <!-- Paper 1 -->
+    <article class="card" style="--c: #3B82F6;">
+      <div class="badge">Safety • ML • Routing</div>
+      <h2>SafeRoute: Analysing Online Websites To Indicate Crime Zones Using Machine Learning And Suggest Safe Route</h2>
+      <p>
+        Conference paper proposing a pipeline to identify crime-prone zones from online sources and support safer route suggestions.
+      </p>
+
+    <div class="metaTable">
+    <div class="metaItem">
+        <div class="metaKey">Venue</div>
+        <div class="metaVal">
+        2023 14th International Conference on Computing, Communication and Networking Technologies (ICCCNT),
+        Indian Institute of Technology Delhi
+        </div>
+    </div>
+
+    <div class="metaItem">
+        <div class="metaKey">DOI</div>
+        <div class="metaVal">10.1109/ICCCNT56998.2023.10306757</div>
+    </div>
+    </div>
+
+
+      <div class="links">
+        <a href="https://doi.org/10.1109/ICCCNT56998.2023.10306757" target="_blank" rel="noreferrer">Link →</a>
+        <a href="https://github.com/Shruti022/saferoute.github.io" target="_blank" rel="noreferrer">GitHub →</a>
+        <a href="/papers/saferoute">Details →</a>
+      </div>
+    </article>
+
+    <!-- Paper 2 -->
+    <article class="card" style="--c: #22C55E;">
+      <div class="badge">Healthcare • Neural Nets</div>
+      <h2>Neural Network‑Based Model for Osteoporosis Prediction: A Novel Approach for Enhanced Accuracy</h2>
+      <p>
+        Conference paper presenting a neural-network approach to osteoporosis prediction, benchmarked against common ML baselines.
+      </p>
+
+    <div class="metaTable">
+    <div class="metaItem">
+        <div class="metaKey">Venue</div>
+        <div class="metaVal">
+        2023 14th International Conference on Computing, Communication and Networking Technologies (ICCCNT),
+        Indian Institute of Technology Delhi
+        </div>
+    </div>
+
+    <div class="metaItem">
+        <div class="metaKey">DOI</div>
+        <div class="metaVal">10.1109/ICCCNT56998.2023.10308187</div>
+    </div>
+    </div>
+
+      <div class="links">
+        <a href="https://doi.org/10.1109/ICCCNT56998.2023.10308187" target="_blank" rel="noreferrer">Link →</a>
+        <a href="https://github.com/Shruti022/osteoporosis-prediction" target="_blank" rel="noreferrer">GitHub →</a>
+        <a href="/papers/osteoporosis">Details →</a>
+      </div>
+    </article>
+  </section>
+
+  <style>
+    .pageHead{
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    h1{
+      margin: 0 0 6px;
+      color: #0B1220;
+      font-size: clamp(28px, 2.2vw, 40px);
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 0;
+      color: rgba(11, 18, 32, 0.78);
+      max-width: 70ch;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* --- card look (same style you finalized) --- */
+    .card{
+      border-radius: 22px;
+      padding: 20px;
+      background: #020617;
+      color: rgba(248, 250, 252, 0.96);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .card::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        520px 260px at 10% 0%,
+        color-mix(in oklab, var(--c) 55%, transparent),
+        transparent 70%
+      );
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.7);
+      border-color: color-mix(in oklab, var(--c) 65%, rgba(30, 64, 175, 0.8));
+    }
+
+    .badge{
+      display: inline-block;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h2{
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+      line-height: 1.15;
+    }
+
+
+    .card p{
+      margin: 0 0 14px;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+
+
+    .metaTable{
+    margin: 2px 0 14px;
+    display: grid;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    }
+
+    .metaItem{
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    }
+
+    .metaKey{
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.2;
+    padding-top: 2px;
+    }
+
+    .metaVal{
+    font-size: 13px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.45;
+    overflow-wrap: anywhere; /* prevents overflow on long strings */
+    }
+
+
+
+
+    .links{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .links a{
+      text-decoration: none;
+      color: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+
+    .links a:hover{
+      border-color: rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+      .metaPill{ white-space: normal; }
+    }
+  </style>
+</BaseLayout>

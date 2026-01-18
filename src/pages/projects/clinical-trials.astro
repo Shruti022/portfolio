@@ -1,0 +1,266 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Agentic RAG Clinical Trial Discovery Chatbot";
+const description =
+  "Multi-agent, retrieval-augmented clinical trial search assistant over ClinicalTrials.gov, exposed via a Streamlit app on Google Cloud Run.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="head">
+    <a class="back" href="/projects">← Back to Projects</a>
+    <h1>Agentic RAG Clinical Trial Discovery Chatbot</h1>
+    <p class="sub">
+      A patient- and clinician-facing clinical trials search assistant that uses
+      agentic RAG over 113k ClinicalTrials.gov records to surface grounded,
+      safety-filtered trial options for 14 major diseases.
+    </p>
+
+
+    <div class="meta">
+      <span>Domain: Healthcare • Clinical trials</span>
+      <span>
+        Tech: Python • Gemini 2.0 Flash • all-MiniLM-L6-v2 • Qdrant • Streamlit
+        • Docker • Google Cloud Run
+      </span>
+      <span>
+        Data: 113k ClinicalTrials.gov trials (14 diseases) with NCT IDs, status,
+        phase, enrollment, and summaries
+      </span>
+      <span>UI: Streamlit chat interface for trial search</span>
+
+      <div class="meta-links">
+        <a
+          class="meta-link"
+          href="https://clinical-trials-app-683022330686.us-central1.run.app/"
+          target="_blank"
+        >
+          Live app →
+        </a>
+        <a
+          class="meta-link"
+          href="https://github.com/Shruti022/Healthcare-Chatbot"
+          target="_blank"
+        >
+          GitHub repo →
+        </a>
+      </div>
+    </div>
+
+
+
+
+
+  </header>
+
+  <section class="block">
+    <h2>Abstract</h2>
+    <p>
+      This project develops a multi-agent, retrieval-augmented chatbot that lets
+      patients and clinicians query ClinicalTrials.gov in natural language and
+      receive ranked, explainable trial matches. The system embeds 113,247
+      trials into a Qdrant vector database using all-MiniLM-L6-v2 and applies a
+      disease-aware hybrid ranking function that combines semantic similarity,
+      disease alignment, and recruitment status. Top-5 trials are summarized
+      with NCT IDs and PubMed-grounded explanations, while an ActiveSafetyFilter
+      agent blocks or rewrites unsafe medical advice before responses reach the
+      user. The assistant is delivered through a Streamlit web app deployed on
+      Google Cloud Run, backed by a managed Qdrant cluster.
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>What I did (methods)</h2>
+    <ul>
+      <li>
+        <strong>Multi-agent pipeline:</strong> Designed a zero-shot agentic
+        workflow with SymptomParser, ProfileAgent, QdrantRetrievalAgent,
+        DiagnosisAdvisor, and ActiveSafetyFilter agents, orchestrated around
+        Gemini 2.0 Flash for parsing, summarization, and safety checks.
+      </li>
+      <li>
+        <strong>ClinicalTrials.gov preprocessing:</strong> Downloaded ~260k
+        registry records, filtered to 113k trials across 14 target diseases,
+        normalized text, constructed disease-specific synonym lists, and built
+        a Qdrant collection with MiniLM embeddings plus rich trial metadata.
+      </li>
+      <li>
+        <strong>Hybrid retrieval &amp; ranking:</strong> Implemented a hybrid
+        scoring function 0.65 semantic similarity, 0.25 disease match, 0.10
+        status to rank trials and compute per-query confidence scores from the
+        top-5 results.
+      </li>
+      <li>
+        <strong>Evaluation pipeline:</strong> Created HARD and ROBUST query
+        sets (70 queries, 5 per disease) and computed Top-1, Recall@5, nDCG@5,
+        MAP@5, confusion matrices, and error taxonomies (sparse recall vs
+        semantic drift).
+      </li>
+      <li>
+        <strong>Web app &amp; deployment:</strong> Built a Streamlit chat UI
+        that displays ranked trial cards with NCT IDs, relevance scores,
+        summaries, and links to ClinicalTrials.gov, containerized the app, and
+        deployed it on Google Cloud Run with a managed Qdrant backend.
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Key findings</h2>
+    <ul>
+      <li>
+        <strong>Strong performance on clearer diseases:</strong> For diabetes,
+        obesity, asthma, Parkinson’s disease, and prostate cancer, the system
+        achieved high Top-1 and nDCG@5 on hard queries, confirming the value of
+        disease-aware hybrid ranking.
+      </li>
+      <li>
+        <strong>Robustness gaps on noisy queries:</strong> Stroke, lung cancer,
+        cardiovascular disease, and kidney disease showed performance drops on
+        patient-style queries due to disease misclassification and sparse recall
+        issues.
+      </li>
+      <li>
+        <strong>Agentic pipeline vs baseline:</strong> Compared with a
+        Qdrant-only baseline, the HealthcareBot pipeline improved Top-1,
+        nDCG@5, and MAP@5 while slightly lowering Recall@5, illustrating a
+        precision–recall trade-off between breadth and disease-aware ranking.
+      </li>
+      <li>
+        <strong>Safety behavior:</strong> Safety audits showed that responses
+        were either passed or revised by the ActiveSafetyFilter, with no unsafe
+        medical advice emitted in the evaluated scenarios.
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>What this shows about me</h2>
+    <ul>
+      <li>
+        Comfortable building end-to-end agentic RAG systems for high-stakes
+        domains that combine vector search, hybrid ranking, and multi-agent
+        orchestration.
+      </li>
+      <li>
+        Experienced working with large clinical registries, designing
+        disease-specific filters, and engineering embeddings and vector-store
+        schemas for retrieval at scale.
+      </li>
+      <li>
+        Able to design offline evaluation frameworks with ranking metrics,
+        confusion matrices, and error analyses to understand system behavior in
+        detail.
+      </li>
+      <li>
+        Focused on transparency and safety, exposing NCT IDs and PubMed
+        evidence while enforcing domain-specific safety filters rather than
+        generic content blocks.
+      </li>
+    </ul>
+  </section>
+
+  <style>
+    .head {
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: rgba(11, 18, 32, 0.75);
+      border: 1px solid rgba(11, 18, 32, 0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: #0b1220;
+      letter-spacing: -0.02em;
+      font-size: clamp(28px, 2.3vw, 44px);
+      line-height: 1.1;
+    }
+    .sub {
+      margin: 0 0 14px;
+      color: rgba(11, 18, 32, 0.8);
+      max-width: 75ch;
+      line-height: 1.6;
+    }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.meta span {
+  font-size: 12px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 18, 32, 0.14);
+  background: rgba(255, 255, 255, 0.75);
+  color: rgba(11, 18, 32, 0.85);
+  white-space: nowrap;
+}
+
+/* forces links onto their own row but keeps pill style */
+.meta-links {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.meta-link {
+  font-size: 12px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.06);
+  color: #1d4ed8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+
+
+    .block {
+      max-width: 980px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(11, 18, 32, 0.1);
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .block h2 {
+      margin: 0 0 10px;
+      color: #0b1220;
+      font-size: 18px;
+    }
+    .block p,
+    .block li {
+      color: rgba(11, 18, 32, 0.82);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .block ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    code {
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .meta span,
+      .meta-link {
+        white-space: normal;
+      }
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,207 @@
+---
+import { ViewTransitions } from "astro:transitions";
+
+const { title = "Shruti Shetty", description = "Portfolio" } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <ViewTransitions />
+  </head>
+
+  <body>
+    <header class="top">
+      <a class="brand" href="/">Shruti</a>
+
+      <nav class="nav">
+        <a href="/projects">Projects</a>
+        <a href="/papers">Publications</a>
+        <a href="/experience">Work Experience</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/volunteering">Volunteering</a>
+        <a href="/leadership">Leadership</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+  <footer class="footerMini">
+    <span class="miniText">© 2026 Shruti Shetty</span>
+    <span class="sep" aria-hidden="true">•</span>
+    <span class="miniText">Built with curiosity</span>
+  </footer>
+
+
+  </body>
+
+
+
+</html>
+
+
+
+
+
+<style>
+
+
+
+  :global(:root){
+    --bg: #CFE3F6;          /* light ocean background */
+    --text: #0B1220;        /* flip to dark text */
+    --muted: rgba(11,18,32,0.70);
+    --card: rgba(255,255,255,0.55);
+    --border: rgba(11,18,32,0.10);
+    --accent: #3B82F6;      /* blue */
+    --accent2: #A78BFA;     /* lilac */
+
+  }
+
+
+
+  :global(body){
+    margin: 0;
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+
+    background:
+      radial-gradient(900px 520px at 18% -10%, rgba(59,130,246,0.22), transparent 60%),
+      radial-gradient(820px 520px at 85% 10%, rgba(167,139,250,0.16), transparent 58%),
+      radial-gradient(900px 700px at 55% 120%, rgba(34,211,238,0.12), transparent 60%),
+      var(--bg);
+        color: var(--text);
+      }
+
+  .top{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand{
+    text-decoration: none;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid transparent;
+  }
+  .brand:hover{ border-bottom-color: rgba(45,212,191,0.6); }
+
+  .nav{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nav a{
+    text-decoration: none;
+    color: var(--text);
+    opacity: 0.86;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+  .nav a:hover{
+    opacity: 1;
+    border-color: rgba(59,130,246,0.55);
+    transform: translateY(-1px);
+
+  }
+
+  .wrap{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+
+.footerMini{
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 18px 20px 44px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  color: rgba(11,18,32,0.62);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.sep{ color: rgba(59,130,246,0.75); }
+.miniText{ white-space: nowrap; }
+
+@media (max-width: 520px){
+  .footerMini{ flex-direction: column; gap: 6px; }
+  .miniText{ white-space: normal; }
+  .sep{ display:none; }
+}
+
+
+.nav a{
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  opacity: 0.86;
+
+  border: 1px solid rgba(11,18,32,0.10);     /* constant border (no blue highlight) */
+  background: rgba(255,255,255,0.03);
+  padding: 8px 12px;
+  border-radius: 999px;
+
+  transition: transform 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+  overflow: hidden;
+}
+
+/* gradient layer */
+.nav a::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    rgba(59,130,246,0.18),
+    rgba(167,139,250,0.14),
+    rgba(34,211,238,0.14)
+  );
+  opacity: 0;
+  transition: opacity 170ms ease;
+  pointer-events:none;
+}
+
+/* keep text above the gradient */
+.nav a{ z-index: 0; }
+.nav a > *{ position: relative; z-index: 1; } /* optional; safe */
+
+/* hover: cute wash + tiny lift */
+.nav a:hover{
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10);
+}
+
+.nav a:hover::before{
+  opacity: 1;
+}
+
+/* keyboard accessibility */
+.nav a:focus-visible{
+  outline: 2px solid rgba(59,130,246,0.35);
+  outline-offset: 2px;
+}
+
+
+
+</style>

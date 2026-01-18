@@ -1,0 +1,259 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Lumiq – Multi‑Agent AI Investment Analyst";
+const description =
+  "RAG-powered, multi-agent investment analysis platform that delivers institutional-style stock and financial statement analysis to retail investors via a Gradio web app.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="head">
+    <a class="back" href="/projects">← Back to Projects</a>
+    <h1>Lumiq – Multi‑Agent AI Investment Analyst</h1>
+    <p class="sub">
+      A multi‑agent, retrieval‑augmented AI platform that simulates a small
+      equity research team to provide grounded BUY/SELL/HOLD recommendations
+      and financial statement analysis for retail investors and students.
+    </p>
+    
+    <div class="meta">
+      <span>Domain: Finance • Investment analysis</span>
+      <span>
+        Tech: Python • Groq Llama‑3.3‑70B/3.1‑8B • FAISS • Sentence Transformers
+        • yfinance • pdfplumber • PyPDF2 • openpyxl • pandas • Gradio • Hugging Face Spaces
+      </span>
+      <span>
+        Data: FinanceBench Q&amp;A (128 docs) + live Yahoo Finance prices +
+        uploaded 10‑K/10‑Q PDFs, Excel, and CSV statements
+      </span>
+      <span>UI: Custom Gradio interface</span>
+      <a
+        class="meta-link"
+        href="https://huggingface.co/spaces/Shruti02222/ai-investment-analyst"
+        target="_blank"
+      >
+        Live Gradio app →
+      </a>
+      <a
+        class="meta-link"
+        href="https://github.com/Shruti022/Finance_chatbot"
+        target="_blank"
+      >
+        GitHub repo →
+      </a>
+      <a
+        class="meta-link"
+        href="https://huggingface.co/spaces/Shruti02222/ai-investment-analyst/tree/main"
+        target="_blank"
+      >
+        Deployment code (Hugging Face) →
+      </a>
+    </div>
+
+
+  </header>
+
+  <section class="block">
+    <h2>Abstract</h2>
+    <p>
+      Lumiq is an AI‑powered investment analysis platform that replicates a
+      lean equity research desk using six specialized agents for fundamentals,
+      market data, risk, technicals, financial statements, and final
+      recommendations. Each agent is grounded in a curated 128‑document
+      FinanceBench corpus plus live Yahoo Finance data, which reduces
+      hallucinations and keeps outputs tied to real company and market
+      context. The system returns structured BUY/SELL/HOLD calls with
+      conviction scores, price targets, stop‑loss levels, and timelines,
+      making institutional‑style research accessible to students and retail
+      investors. The full experience is delivered through a custom Gradio UI,
+      deployed as a Hugging Face Space so users can run the multi‑agent
+      workflows directly in the browser.
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>What I did (methods)</h2>
+    <ul>
+      <li>
+        <strong>Multi‑agent architecture:</strong> Designed a team of
+        Fundamental, Market Data, Risk, Technical, Financial Statement, and
+        Chief Investment Officer agents, each with dedicated prompts, metrics,
+        and sentiment scoring that mirror real investment analyst roles.
+      </li>
+      <li>
+        <strong>RAG pipeline:</strong> Implemented a two‑stage retrieval
+        system with Sentence Transformers embeddings, FAISS vector search, and
+        cross‑encoder reranking to surface the top 3 most relevant contexts
+        per query from a 128‑document financial knowledge base.
+      </li>
+      <li>
+        <strong>Live market data:</strong> Integrated <code>yfinance</code> to
+        fetch price history, valuation ratios, and sector benchmarks for 10
+        large‑cap tickers (AAPL, MSFT, NVDA, etc.), which agents use when
+        comparing peers and judging valuation.
+      </li>
+      <li>
+        <strong>Financial statement parser:</strong> Built a document parsing
+        pipeline for PDF, Excel, and CSV filings that extracts key metrics
+        (revenue, income, leverage, margins) and feeds them into a Financial
+        Statement Analyst agent that generates a 6‑section report.
+      </li>
+      <li>
+        <strong>Web app &amp; deployment:</strong> Designed a custom Gradio
+        interface with separate tabs for Stock Analysis and Financial
+        Statement Analysis, wired validation and orchestration into the UI,
+        and deployed the application as a Hugging Face Space using Groq LLM
+        endpoints for low‑latency inference.
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Key findings</h2>
+    <ul>
+      <li>
+        <strong>Balanced recommendations:</strong> The agent team produced
+        more nuanced calls, such as a SNAP case study where bearish
+        fundamentals, risk, and technicals outweighed neutral market data to
+        yield a high‑conviction SELL with an explicit execution plan.
+      </li>
+      <li>
+        <strong>Grounded reasoning:</strong> Combining FinanceBench with live
+        Yahoo Finance feeds led to specific, data‑backed commentary (e.g.,
+        debt‑to‑equity vs sector norms, margin gaps vs peers) instead of
+        generic LLM investment advice.
+      </li>
+      <li>
+        <strong>Statement insights and data issues:</strong> The financial
+        statement workflow successfully surfaced profitability strengths and
+        leverage levels while also flagging extraction anomalies (like
+        suspicious revenue fields), encouraging users to treat the analysis
+        as a starting point for deeper due diligence.
+      </li>
+      <li>
+        <strong>Transparent scoring:</strong> A simple scheme where each
+        specialist outputs bullish (1), neutral (0), or bearish (−1) signals,
+        summed into BUY/SELL/HOLD with a 1–10 conviction score, made the
+        system’s reasoning easy to audit and learn from.
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>What this shows about me</h2>
+    <ul>
+      <li>
+        Comfortable architecting end‑to‑end AI systems that combine RAG,
+        multi‑agent orchestration, and domain‑specific reasoning instead of
+        relying on a single monolithic LLM call.
+      </li>
+      <li>
+        Able to work with real‑world financial data—from live market APIs to
+        messy multi‑format SEC‑style filings—and turn them into clean,
+        model‑ready inputs.
+      </li>
+      <li>
+        Focused on interpretability and user trust, using explicit scoring
+        rules, grounded retrieval, and explainable reports so non‑experts can
+        understand and critique recommendations.
+      </li>
+      <li>
+        Experienced in building, styling, and deploying production‑like
+        applications in Python and Gradio, including validation utilities and
+        orchestration logic for coordinating multiple agents.
+      </li>
+    </ul>
+  </section>
+
+  <style>
+    .head {
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: rgba(11, 18, 32, 0.75);
+      border: 1px solid rgba(11, 18, 32, 0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: #0b1220;
+      letter-spacing: -0.02em;
+      font-size: clamp(28px, 2.3vw, 44px);
+      line-height: 1.1;
+    }
+    .sub {
+      margin: 0 0 14px;
+      color: rgba(11, 18, 32, 0.8);
+      max-width: 75ch;
+      line-height: 1.6;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .meta span {
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 18, 32, 0.14);
+      background: rgba(255, 255, 255, 0.75);
+      color: rgba(11, 18, 32, 0.85);
+      white-space: nowrap;
+    }
+    .meta-link {
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      background: rgba(37, 99, 235, 0.06);
+      color: #1d4ed8;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .block {
+      max-width: 980px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(11, 18, 32, 0.1);
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .block h2 {
+      margin: 0 0 10px;
+      color: #0b1220;
+      font-size: 18px;
+    }
+    .block p,
+    .block li {
+      color: rgba(11, 18, 32, 0.82);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .block ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    code {
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .meta span,
+      .meta-link {
+        white-space: normal;
+      }
+    }
+  </style>
+</BaseLayout>

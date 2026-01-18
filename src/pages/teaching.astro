@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Teaching & Mentoring";
+const description = "Tutoring and teaching assistant roles focused on math and foundational CS topics.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="pageHead">
+    <h1>Teaching &amp; Mentoring</h1>
+    <p class="sub">
+      Teaching roles that strengthened clarity, communication, and the ability to break down complex technical ideas for different learning styles.
+    </p>
+  </header>
+
+  <section class="grid">
+    <!-- Columbia Tutor -->
+    <article class="card" style="--c:#3B82F6;">
+      <div class="badge">Tutoring • Columbia</div>
+      <h2>Tutor — Athletic Department, Columbia University</h2>
+      <p class="when">Sep 2025 – Current • New York, NY</p>
+      <ul class="bullets">
+        <li>Tutor undergraduate students in Linear Algebra, Calculus (I–IV), Probability, and Statistics.</li>
+      </ul>
+    </article>
+
+    <!-- SPIT TA -->
+    <article class="card" style="--c:#22C55E;">
+      <div class="badge">Teaching Assistant</div>
+      <h2>Teaching Assistant — Discrete Mathematics &amp; Graph Theory (DSGT), S.P.I.T.</h2>
+      <p class="when">Mumbai, India</p>
+      <ul class="bullets">
+        <li>Assisted in delivering lectures covering set theory, relations, partial orders, induction, and lattices.</li>
+        <li>Conducted tutoring sessions and clarified problem-solving techniques for 100+ students.</li>
+        <li>Graded assignments and provided feedback to improve student understanding.</li>
+        <li>Created clear reference documents and explanations for complex mathematical concepts.</li>
+      </ul>
+    </article>
+  </section>
+
+  <style>
+    .pageHead{max-width:980px;margin:0 auto 18px;}
+    h1{margin:0 0 6px;color:#0B1220;font-size:clamp(28px,2.2vw,40px);letter-spacing:-0.02em;}
+    .sub{margin:0;color:rgba(11,18,32,0.78);max-width:75ch;line-height:1.55;font-size:16px;}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      max-width:980px;
+      margin:0 auto;
+    }
+
+    .card{
+      border-radius:22px;
+      padding:20px;
+      background:#020617;
+      color:rgba(248,250,252,0.96);
+      box-shadow:0 18px 40px rgba(15,23,42,0.45);
+      border:1px solid rgba(148,163,184,0.35);
+      position:relative;
+      overflow:hidden;
+      transition:transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0; border-radius:inherit;
+      background: radial-gradient(520px 260px at 10% 0%,
+        color-mix(in oklab, var(--c) 55%, transparent),
+        transparent 70%);
+      opacity:0.9;
+      pointer-events:none;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 24px 60px rgba(15,23,42,0.7);
+      border-color: color-mix(in oklab, var(--c) 65%, rgba(30, 64, 175, 0.8));
+    }
+
+    .badge{
+      display:inline-block;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.06);
+      margin-bottom:10px;
+      position:relative;
+      z-index:1;
+    }
+
+    .card h2{
+      margin:0 0 6px;
+      letter-spacing:-0.01em;
+      position:relative;
+      z-index:1;
+      line-height:1.15;
+    }
+
+    .when{
+      margin:0 0 12px;
+      color:rgba(255,255,255,0.72);
+      font-size:13px;
+      position:relative;
+      z-index:1;
+    }
+
+    .bullets{
+      margin:0;
+      padding-left:18px;
+      position:relative;
+      z-index:1;
+    }
+    .bullets li{
+      color:rgba(255,255,255,0.82);
+      line-height:1.6;
+      font-size:15px;
+      margin:0 0 8px;
+    }
+    .bullets li:last-child{margin-bottom:0;}
+
+    @media (max-width:860px){
+      .grid{grid-template-columns:1fr;}
+    }
+  </style>
+</BaseLayout>

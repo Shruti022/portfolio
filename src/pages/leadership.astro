@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Leadership";
+const description = "Leadership roles, student communities, and initiatives.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="pageHead">
+    <h1>Leadership</h1>
+    <p class="sub">
+      Community-building roles where I led events, owned creative direction, and improved engagement across technical and student initiatives.
+    </p>
+  </header>
+
+  <section class="grid">
+    <!-- ACSES -->
+    <article class="card" style="--c:#3B82F6;">
+      <div class="badge">Community • Events</div>
+      <h2>Admin — Association of CSE Students (ACSES), S.P.I.T.</h2>
+      <p class="when">Jun 2021 – Jul 2022</p>
+
+      <ul class="bullets">
+        <li>Organized coding competitions and technical events across IT, DS, and AI/ML branches; engaged 250+ students.</li>
+        <li>Conducted webinars with industry experts, including professionals from Microsoft, to share career guidance.</li>
+        <li>Managed a sports cup, coordinated trekking events, and organized icebreakers to strengthen community spirit.</li>
+      </ul>
+    </article>
+
+    <!-- IEEE WIE -->
+    <article class="card" style="--c:#22C55E;">
+      <div class="badge">Leadership • Creative</div>
+      <h2>Head of Creatives — IEEE Women in Engineering (WIE), S.P.I.T.</h2>
+      <p class="when">Jun 2021 – Jun 2022</p>
+
+      <ul class="bullets">
+        <li>Organized a week-long Women’s Day celebration with webinars, panels, and interactive workshops.</li>
+        <li>Created and managed social media content for all WIE events to boost awareness and participation.</li>
+      </ul>
+    </article>
+
+    <!-- Reverse Classroom -->
+    <article class="card" style="--c:#A78BFA;">
+      <div class="badge">Design • Frontend</div>
+      <h2>Head of Creatives — Reverse Classroom, S.P.I.T.</h2>
+      <p class="when">Jun 2020 – Jun 2021</p>
+
+      <ul class="bullets">
+        <li>Designed social posts and videos to promote student-led teaching initiatives and increase participation.</li>
+        <li>Designed and maintained the committee website with a focus on frontend development and graphics.</li>
+      </ul>
+    </article>
+  </section>
+
+  <style>
+    .pageHead{
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    h1{
+      margin: 0 0 6px;
+      color: #0B1220;
+      font-size: clamp(28px, 2.2vw, 40px);
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 0;
+      color: rgba(11, 18, 32, 0.78);
+      max-width: 70ch;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* card style (same as your final Projects cards) */
+    .card{
+      border-radius: 22px;
+      padding: 20px;
+      background: #020617;
+      color: rgba(248, 250, 252, 0.96);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .card::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        520px 260px at 10% 0%,
+        color-mix(in oklab, var(--c) 55%, transparent),
+        transparent 70%
+      );
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.7);
+      border-color: color-mix(in oklab, var(--c) 65%, rgba(30, 64, 175, 0.8));
+    }
+
+    .badge{
+      display: inline-block;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h2{
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+      line-height: 1.15;
+    }
+
+    .when{
+      margin: 0 0 12px;
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bullets{
+      margin: 0;
+      padding-left: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bullets li{
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+    .bullets li:last-child{ margin-bottom: 0; }
+
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</BaseLayout>

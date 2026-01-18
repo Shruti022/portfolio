@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Neural Network‑Based Model for Osteoporosis Prediction";
+const description =
+  "Published at the 2023 14th International Conference on Computing, Communication and Networking Technologies (ICCCNT), Indian Institute of Technology Delhi.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="head">
+    <a class="back" href="/papers">← Back to Papers</a>
+    <h1>{title}</h1>
+    <p class="sub">
+      Peer‑reviewed conference paper proposing an ANN-based osteoporosis prediction model and benchmarking against classical ML baselines.
+    </p>
+
+    <div class="meta">
+      <span>
+        Venue: 2023 14th International Conference on Computing, Communication and Networking Technologies (ICCCNT), Indian Institute of Technology Delhi
+      </span>
+      <span>Date: July 2023</span>
+      <span>Domain: Healthcare • Predictive ML</span>
+      <span>DOI: 10.1109/ICCCNT56998.2023.10308187</span>
+      <a class="meta-link" href="https://ieeexplore.ieee.org/document/10308187/" target="_blank" rel="noreferrer">IEEE Xplore →</a>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>Highlights</h2>
+    <ul>
+      <li><strong>Model:</strong> Developed an artificial neural network model in Python for osteoporosis prediction.</li>
+      <li><strong>Result:</strong> Reported accuracy of 87.2% on the proposed model in the paper listing.</li>
+      <li><strong>Benchmarking:</strong> Compared against XGBoost, Support Vector Machine, Logistic Regression, Random Forest, and K‑Nearest Neighbors.</li>
+    </ul>
+  </section>
+
+  <style>
+    .head{max-width:980px;margin:0 auto 18px;}
+    .back{
+      display:inline-block;margin-bottom:12px;text-decoration:none;
+      color:rgba(11,18,32,0.75);border:1px solid rgba(11,18,32,0.12);
+      padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.35);
+    }
+    h1{margin:0 0 10px;color:#0b1220;letter-spacing:-0.02em;
+      font-size:clamp(28px,2.3vw,44px);line-height:1.1;}
+    .sub{margin:0 0 14px;color:rgba(11,18,32,0.8);max-width:75ch;line-height:1.6;}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+    .meta span{
+      font-size:12px;padding:7px 11px;border-radius:999px;
+      border:1px solid rgba(11,18,32,0.14);background:rgba(255,255,255,0.75);
+      color:rgba(11,18,32,0.85);
+      white-space:normal; /* allow long venue wrap */
+      max-width: 100%;
+    }
+    .meta-link{
+      font-size:12px;padding:7px 11px;border-radius:999px;
+      border:1px solid rgba(37,99,235,0.25);background:rgba(37,99,235,0.06);
+      color:#1d4ed8;text-decoration:none;white-space:nowrap;
+    }
+    .block{
+      max-width:980px;margin:0 auto 14px;border:1px solid rgba(11,18,32,0.1);
+      background:rgba(255,255,255,0.55);border-radius:18px;padding:18px;
+    }
+    .block h2{margin:0 0 10px;color:#0b1220;font-size:18px;}
+    .block li{color:rgba(11,18,32,0.82);line-height:1.6;font-size:15px;}
+    .block ul{margin:0;padding-left:18px;}
+    @media (max-width:640px){
+      .meta{flex-direction:column;align-items:flex-start;}
+      .meta-link{white-space:normal;}
+    }
+  </style>
+</BaseLayout>

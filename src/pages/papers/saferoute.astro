@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "SafeRoute: Crime Zone Analysis Using Machine Learning";
+const description =
+  "Published at the 2023 14th International Conference on Computing, Communication and Networking Technologies (ICCCNT), Indian Institute of Technology Delhi.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="head">
+    <a class="back" href="/papers">← Back to Papers</a>
+    <h1>{title}</h1>
+
+    <p class="sub">
+      Peer‑reviewed conference work proposing a system to extract crime-related information from online sources, identify crime-prone areas, and support safer route suggestions.
+    </p>
+
+    <div class="meta">
+      <span>
+        Venue: 2023 14th International Conference on Computing, Communication and Networking Technologies (ICCCNT), Indian Institute of Technology Delhi
+      </span>
+      <span>Date: July 2023</span>
+      <span>Domain: Safety analytics • Geospatial ML</span>
+      <span>DOI: 10.1109/ICCCNT56998.2023.10306757</span>
+
+      <a
+        class="meta-link"
+        href="https://ieeexplore.ieee.org/document/10306757/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        IEEE Xplore →
+      </a>
+
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>Highlights</h2>
+    <ul>
+      <li><strong>App:</strong> Built an Android application in Java to provide insights into crime-prone areas, suggest safety precautions, and expose emergency contact options.</li>
+      <li><strong>Clustering:</strong> Applied K‑Means clustering and the elbow method in Python to compute “danger indices” for locations.</li>
+      <li><strong>Routing:</strong> Used Google Maps API to recommend safer routes based on the computed indices.</li>
+    </ul>
+  </section>
+
+  <style>
+    .head{max-width:980px;margin:0 auto 18px;}
+    .back{
+      display:inline-block;margin-bottom:12px;text-decoration:none;
+      color:rgba(11,18,32,0.75);border:1px solid rgba(11,18,32,0.12);
+      padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.35);
+    }
+    h1{margin:0 0 10px;color:#0b1220;letter-spacing:-0.02em;
+      font-size:clamp(28px,2.3vw,44px);line-height:1.1;}
+    .sub{margin:0 0 14px;color:rgba(11,18,32,0.8);max-width:75ch;line-height:1.6;}
+
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+    .meta span{
+      font-size:12px;padding:7px 11px;border-radius:999px;
+      border:1px solid rgba(11,18,32,0.14);background:rgba(255,255,255,0.75);
+      color:rgba(11,18,32,0.85);
+      white-space:normal;
+      max-width:100%;
+    }
+    .meta-link{
+      font-size:12px;padding:7px 11px;border-radius:999px;
+      border:1px solid rgba(37,99,235,0.25);background:rgba(37,99,235,0.06);
+      color:#1d4ed8;text-decoration:none;white-space:nowrap;
+    }
+
+    .block{
+      max-width:980px;margin:0 auto 14px;border:1px solid rgba(11,18,32,0.1);
+      background:rgba(255,255,255,0.55);border-radius:18px;padding:18px;
+    }
+    .block h2{margin:0 0 10px;color:#0b1220;font-size:18px;}
+    .block li{color:rgba(11,18,32,0.82);line-height:1.6;font-size:15px;}
+    .block ul{margin:0;padding-left:18px;}
+
+    @media (max-width:640px){
+      .meta{flex-direction:column;align-items:flex-start;}
+      .meta-link{white-space:normal;}
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,190 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Work Experience";
+const description = "Data engineering experience building production pipelines, warehouses, and migrations at scale.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="pageHead">
+    <h1>Work Experience</h1>
+    <p class="sub">
+      Production data engineering work across AWS, warehouses, ETL, and large-scale migrations, with measurable performance and reliability improvements.
+    </p>
+  </header>
+
+  <section class="stack">
+    <!-- Role 1 -->
+    <article class="role" style="--c:#3B82F6;">
+      <div class="top">
+        <div>
+          <div class="badge">Full‑time</div>
+          <h2>Data Engineer — Quantiphi</h2>
+          <p class="metaLine">Mumbai, India • July 2023 – Present</p>
+        </div>
+
+        <div class="chips">
+          <span class="chip">AWS</span>
+          <span class="chip">PySpark</span>
+          <span class="chip">Redshift</span>
+          <span class="chip">Snowflake</span>
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+          <span class="chip">LLM</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Impact</h3>
+        <ul>
+          <li>Migrated 78+ Statistical Analysis System (SAS) processes to PySpark on AWS Glue, reducing execution time by ~30% while preserving functional parity.</li>
+          <li>Worked across three client groups; led Business Acceptance Testing (BAT) and End‑User Testing (EUT), partnering with business users to validate outputs against legacy SAS while maintaining compliance and data integrity.</li>
+          <li>Engineered a 50+ TB financial data warehouse in AWS Redshift; designed ETL pipelines and optimized SQL to support production revenue planning/reporting.</li>
+          <li>Automated ingestion + file transfer pipelines with Python, reducing manual upload/validation work by 70%.</li>
+          <li>Built an automated Redshift vacuum trigger using AWS Step Functions and ECS, reducing downtime by 40%.</li>
+          <li>Performed EDA on 10+ TB financial datasets and improved data quality by 30% through targeted fixes and validation checks.</li>
+          <li>Developed an LLM utility for an AI-powered agent, reducing manual efforts for project documentation by 50%.</li>
+          <li>Designed and optimized SQL workflows in Snowflake to improve query performance for analytics and reporting workloads.</li>
+          <li>Received recognition in a client newsletter for independently driving test cycles and delivery coordination.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Role 2 -->
+    <article class="role" style="--c:#22C55E;">
+      <div class="top">
+        <div>
+          <div class="badge">Internship</div>
+          <h2>Data Engineer Intern — Quantiphi</h2>
+          <p class="metaLine">Mumbai, India • Jan 2023 – Jul 2023</p>
+        </div>
+
+        <div class="chips">
+          <span class="chip">AWS</span>
+          <span class="chip">S3</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Impact</h3>
+        <ul>
+          <li>Built ETL pipelines for financial datasets using AWS Athena, S3, and Pandas to automate reporting for 50k+ records/day.</li>
+          <li>Designed interactive Tableau dashboards that reduced reporting time by 50% and enabled senior leaders to monitor KPIs in near real time.</li>
+          <li>Integrated REST APIs into ETL workflows to pull external data into S3 with automated refresh cycles, improving report accuracy by 25%.</li>
+          <li>Performed data cleaning and transformations to improve data quality by 30% for downstream reporting.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <style>
+    .pageHead{max-width:980px;margin:0 auto 18px;}
+    h1{margin:0 0 6px;color:#0B1220;font-size:clamp(28px,2.2vw,40px);letter-spacing:-0.02em;}
+    .sub{margin:0;color:rgba(11,18,32,0.78);max-width:80ch;line-height:1.55;font-size:16px;}
+
+    .stack{max-width:980px;margin:0 auto;display:grid;gap:16px;}
+
+    .role{
+      border-radius:22px;
+      padding:20px;
+      background:#020617;
+      color:rgba(248,250,252,0.96);
+      box-shadow:0 18px 40px rgba(15,23,42,0.45);
+      border:1px solid rgba(148,163,184,0.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .role::before{
+      content:"";
+      position:absolute; inset:0; border-radius:inherit;
+      background: radial-gradient(
+        520px 260px at 10% 0%,
+        color-mix(in oklab, var(--c) 55%, transparent),
+        transparent 70%
+      );
+      opacity:0.9;
+      pointer-events:none;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:1;
+    }
+
+    .badge{
+      display:inline-block;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.06);
+      margin-bottom:10px;
+    }
+
+    .role h2{
+      margin:0 0 6px;
+      letter-spacing:-0.01em;
+      line-height:1.15;
+    }
+    .metaLine{
+      margin:0 0 8px;
+      color:rgba(255,255,255,0.75);
+      font-size:13px;
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-content:flex-start;
+      justify-content:flex-end;
+      position:relative;
+      z-index:1;
+      max-width: 520px;
+    }
+    .chip{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.06);
+      color:rgba(255,255,255,0.86);
+      white-space:nowrap;
+    }
+
+    .block{
+      margin-top:12px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.05);
+      border-radius:18px;
+      padding:16px;
+      position:relative;
+      z-index:1;
+    }
+    .block h3{
+      margin:0 0 10px;
+      font-size:16px;
+      color:rgba(255,255,255,0.92);
+    }
+    .block ul{margin:0;padding-left:18px;}
+    .block li{
+      margin:0 0 8px;
+      color:rgba(255,255,255,0.82);
+      line-height:1.6;
+      font-size:15px;
+    }
+    .block li:last-child{margin-bottom:0;}
+
+    @media (max-width: 860px){
+      .chips{justify-content:flex-start;}
+    }
+  </style>
+</BaseLayout>

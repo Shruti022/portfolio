@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Disaster Insurance Coverage Gaps";
+const description = "Python analysis of disaster losses and insurance coverage gaps using EM‑DAT (2010–2025).";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="head">
+    <a class="back" href="/projects">← Back to Projects</a>
+    <h1>Disaster Insurance Coverage Gaps</h1>
+    <p class="sub">
+      A Python-driven analysis using EM‑DAT to study how much economic loss from natural disasters is actually insured,
+      which regions are most under‑covered, and how extreme losses behave in the tail.
+    </p>
+
+    <div class="meta">
+      <span>Domain: Risk / Insurance</span>
+      <span>Data: EM‑DAT natural disasters (2010–2025, focus 2020–2025)</span>
+      <span>Tech: Python • pandas • NumPy • seaborn • matplotlib • SciPy • scikit‑learn • machine‑learning • shap</span>
+    </div>
+  </header>
+
+<section class="block">
+  <h2>Abstract</h2>
+  <p>
+    This project examines recent natural disasters to see where economic losses are insured and where major protection
+    gaps remain. Using EM‑DAT records for 1,985 events worldwide between 2020 and 2025, including 530 disasters with
+    damage data and 52 with both total and insured losses, it applies descriptive statistics, hypothesis tests,
+    portfolio risk measures and simple machine‑learning models to study patterns over time, across regions and by
+    disaster type.
+  </p>
+  <p>
+    Results show that storms and floods dominate both event counts and total losses, while insurance data is mainly
+    recorded for very large disasters in the Americas and parts of Asia. Many frequent hazards – especially floods and
+    droughts in lower‑income regions – have little or no recorded coverage. Loss‑distribution fitting, Value at Risk
+    and a simple reinsurance layer indicate that a small number of extreme events drive most of the portfolio loss,
+    suggesting that available insurance data understates true disaster risk and that institutions need to account for
+    missing data and heavy‑tailed losses when planning protection and capital.
+  </p>
+</section>
+
+
+<section class="block">
+  <h2>What I did</h2>
+  <ul>
+    <li><strong>Data cleaning & EDA:</strong> Cleaned EM‑DAT fields (naming, units, filters for 2010–2025 natural disasters), constructed coverage‑gap features (insured vs total, uninsured share), and explored distributions by region and disaster type with summary tables and plots.</li>
+    <li><strong>Statistical analysis & hypothesis testing:</strong> Ran correlation, ANOVA, chi‑square, and t‑tests on damage, human impact, and coverage ratios across regions and hazard types to see where insurance participation is significantly different and how biased the recorded data are.</li>
+    <li><strong>Geospatial & temporal analysis:</strong> Built time‑series, seasonal, and country/region hotspot views to map how coverage gaps evolve over time and across space, highlighting lower‑income areas with frequent events but limited insurance data.
+</li>
+    <li><strong>Predicting insurance reporting with ML:</strong> Trained and compared multiple machine‑learning models (random forest, XGBoost, logistic regression, SVM, naive Bayes) to predict when an event is likely to have insured‑loss information recorded, using event size, deaths, year, region, and hazard type as features.
+</li>
+    <li><strong>Catastrophic loss distribution & risk analysis:</strong> Fitted loss distributions, computed Value at Risk and Expected Shortfall at several confidence levels, and analysed a basic excess‑of‑loss reinsurance layer and regional/hazard concentration to see how extreme events shape portfolio and systemic risk.
+.</li>
+  </ul>
+</section>
+
+
+
+  <section class="block">
+    <h2>Key findings</h2>
+    <ul>
+      <li>
+        Global disaster losses over 2020–2025 are around one trillion USD, with annual averages near 175–180B, while insured losses are much smaller, creating a persistent coverage gap. 
+      </li>
+      <li>
+        Losses are heavily concentrated: a few regions account for the majority of global damage, which matters for portfolio design and systemic‑risk assessment. 
+      </li>
+      <li>
+        Even though average annual losses are a small fraction of global GDP, tail events at high VaR levels can still create regional credit stress, funding pressure and the need for extra capital buffers.
+      </li>
+    </ul>
+  </section>
+
+<section class="block">
+  <h2>What this shows about me</h2>
+  <ul>
+    <li>Can take a messy real‑world risk dataset and build a full analysis pipeline: cleaning, EDA, statistical tests, geospatial views and ML models.</li>
+    <li>Understands insurance‑specific ideas like coverage gaps, portfolio concentration, catastrophic tails, VaR and Expected Shortfall, and can implement them in Python.</li>
+    <li>Can compress a long technical notebook into a clear abstract, methods list and key findings for risk or insurance stakeholders.</li>
+  </ul>
+</section>
+
+
+  <style>
+    .head{
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    .back{
+      display: inline-block;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: rgba(11,18,32,0.75);
+      border: 1px solid rgba(11,18,32,0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.35);
+    }
+    h1{
+      margin: 0 0 10px;
+      color: #0B1220;
+      letter-spacing: -0.02em;
+      font-size: clamp(28px, 2.3vw, 44px);
+      line-height: 1.1;
+    }
+    .sub{
+      margin: 0 0 14px;
+      color: rgba(11,18,32,0.80);
+      max-width: 75ch;
+      line-height: 1.6;
+    }
+    .meta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta span{
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,18,32,0.14);
+      background: rgba(255,255,255,0.75);
+      color: rgba(11,18,32,0.85);
+      white-space: nowrap;
+    }
+
+    .block{
+      max-width: 980px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(11,18,32,0.10);
+      background: rgba(255,255,255,0.55);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .block h2{
+      margin: 0 0 10px;
+      color: #0B1220;
+      font-size: 18px;
+    }
+    .block p, .block li{
+      color: rgba(11,18,32,0.82);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .block ul{
+      margin: 0;
+      padding-left: 18px;
+    }
+  </style>
+</BaseLayout>

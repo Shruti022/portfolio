@@ -1,0 +1,228 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "NYC Housing Violations & 311 (R EDA)";
+const description = "Exploratory data analysis and visualization in R on Manhattan housing violations and 311 complaints (2022–2025), published as a Quarto website.";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="head">
+    <a class="back" href="/projects">← Back to Projects</a>
+    <h1>NYC Housing Violation and Complaints Analysis</h1>
+    <p class="sub">
+      An exploratory data analysis project in R that compares Manhattan Housing Maintenance Code violations from HPD
+      with housing-related 311 service requests (2022–2025) to understand where, when, and how serious housing
+      problems are for tenants.
+    </p>
+
+    <div class="meta">
+      <span>Domain: Urban data • Housing</span>
+      <span>Tech: R • tidyverse • ggplot2 • ggalluvial • Quarto</span>
+      <span>Data: HPD violations + 311 service requests (Manhattan, 2022–2025)</span>
+      <a class="meta-link" href="https://shreyashetty2.github.io/edav_project/" target="_blank">
+        Live Quarto site →
+      </a>
+      <a class="meta-link" href="https://github.com/shreyashetty2/edav_project" target="_blank">
+        GitHub repo →
+      </a>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>Abstract</h2>
+    <p>
+      This project uses NYC Open Data on Housing Maintenance Code violations (HPD) and housing-related 311 requests to
+      understand where, when, and how serious housing problems are for Manhattan tenants between 2022 and 2025. 
+      The analysis compares complaint patterns to official violation records, looking at seasonal trends, spatial
+      hotspots, severity codes, and building-level behavior to see how well 311 calls translate into enforcement. 
+    </p>
+  </section>
+
+
+   <section class="block">
+     <h2>What I did (methods)</h2>
+     <ul>
+       <li>
+         <strong>R + Quarto website:</strong> Organized the project as a Quarto site with <code>index.qmd</code> (intro/questions),
+         <code>data.qmd</code> (data + cleaning), <code>project_code_final.qmd</code> (analysis &amp; results), and
+         <code>conclusion.qmd</code>, rendered to <code>docs/</code> for GitHub Pages so the entire workflow can be re‑run. 
+       </li>
+       <li>
+         <strong>Data setup and cleaning:</strong> Loaded HPD violations and 311 CSVs for 2022–2025, filtered to Manhattan,
+         parsed mixed‑format dates with <code>lubridate::parse_date_time</code>, created clean inspection/NOV/status and
+         created/closed timestamps, and saved cleaned CSV/RDS copies as reproducible inputs for all plots. 
+       </li>
+       <li>
+         <strong>Category engineering:</strong> Used regular expressions on HPD <code>NOVDescription</code> and 311
+         <code>Complaint.Type</code>/<code>Descriptor</code> to map both datasets into common issue buckets
+         (HEAT/HOT WATER, PLUMBING, PAINT/PLASTER, WATER LEAK, ELEVATOR, MOLD, PEST/SANITATION) so category‑level
+         comparisons are on the same scale. 
+       </li>
+       <li>
+         <strong>Exploratory plots:</strong> Built bar charts of violations vs 311 counts by category, three‑year
+         per‑quarter facets for both datasets, a 2024 violation alluvial (inspection → NOV → status month by class),
+         time‑series views (daily series, combined monthly 311+HPD line plot, quarterly smoothing), top‑10 panels for
+         blocks/streets/ZIPs/categories, and spatial sample maps showing complaint and violation hotspots across
+         Manhattan. 
+       </li>
+       <li>
+         <strong>Building‑level severity view:</strong> Constructed a parallel‑coordinates plot for high‑activity
+         buildings comparing total violations, 311 complaints, share of Class C violations, and share of rent‑impairing
+         violations to see how “worst” buildings differ from others. 
+       </li>
+       <li>
+         <strong>Missingness and severity summaries:</strong> Summarised missing‑value patterns, counted violation
+         classes (A/B/C/I), and quantified rent‑impairing vs non‑rent‑impairing violations to interpret how serious
+         typical issues are across the dataset. 
+       </li>
+     </ul>
+   </section>
+ 
+
+ 
+  <section class="block">
+    <h2>Key findings</h2>
+    <ul>
+      <li>
+        <strong>Complaints vs violations:</strong> HEAT/HOT WATER is the top issue in both datasets, but 311 receives
+        far more heating complaints than the number of HPD violations, so many calls never turn into official
+        enforcement actions; in contrast, categories like PAINT/PLASTER and PEST/SANITATION can have more violations
+        than complaints, likely reflecting proactive inspections. 
+      </li>
+      <li>
+        <strong>Where and when problems concentrate:</strong> The same blocks, streets, ZIPs, and lat–long bands
+        (for example Broadway, St Nicholas Avenue, Amsterdam Avenue, ZIPs 10031–10033 and 10027) show up as hotspots in
+        both 311 and violations, and quarterly plots show strong winter peaks for HEAT/HOT WATER, while other categories
+        have weaker or less consistent seasonality. 
+      </li>
+      <li>
+        <strong>Noise, batch events, and trends:</strong> Daily series are noisy; violation counts include a few
+        one‑day spikes above 5,000 inspections that behave like batch events, and 311 daily counts form an almost solid
+        band, so aggregating to months and quarters is needed to uncover a stable winter–summer pattern without any
+        clear long‑run upward or downward trend in overall violations. 
+      </li>
+      <li>
+        <strong>Severity and rent‑impairing issues:</strong> Most violations are serious: hazardous Class B
+        (about 238k) and immediately hazardous Class C (about 185k) together make up well over half of the records, and
+        although only around 8 percent are marked rent‑impairing, buildings with a high Class C share also tend to have
+        higher rent‑impairing shares, indicating a subset of buildings with highly concentrated severe problems. 
+      </li>
+      <li>
+        <strong>Building‑level behavior:</strong> The 2024 alluvial slice shows most violations progressing from
+        inspection to NOV to status within nearby months and a pipeline dominated by Class B and C, while parallel
+        coordinates plots reveal that the main signal distinguishing “worst” buildings is severity (Class C and
+        rent‑impairing share) rather than just total counts of complaints or violations. 
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>What this shows about me</h2>
+    <ul>
+      <li>
+        Comfortable doing end‑to‑end exploratory data analysis in <strong>R</strong> (dplyr, lubridate, ggplot2,
+        ggalluvial, GGally, etc.), including date parsing, category mapping, missingness analysis, and multi‑view
+        visualizations. 
+      </li>
+      <li>
+        Able to design <strong>reproducible</strong> analytical projects with Quarto websites, clear file structure,
+        and documented steps so others can rebuild the site from raw NYC Open Data. 
+      </li>
+      <li>
+        Can turn a long technical notebook into a clear narrative about housing quality and enforcement that is useful
+        for tenants, advocates, or policy stakeholders. 
+      </li>
+    </ul>
+  </section>
+
+  <style>
+    .head{
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    .back{
+      display: inline-block;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: rgba(11,18,32,0.75);
+      border: 1px solid rgba(11,18,32,0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.35);
+    }
+    h1{
+      margin: 0 0 10px;
+      color: #0B1220;
+      letter-spacing: -0.02em;
+      font-size: clamp(28px, 2.3vw, 44px);
+      line-height: 1.1;
+    }
+    .sub{
+      margin: 0 0 14px;
+      color: rgba(11,18,32,0.80);
+      max-width: 75ch;
+      line-height: 1.6;
+    }
+    .meta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .meta span{
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,18,32,0.14);
+      background: rgba(255,255,255,0.75);
+      color: rgba(11,18,32,0.85);
+      white-space: nowrap;
+    }
+    .meta-link{
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(37,99,235,0.25);
+      background: rgba(37,99,235,0.06);
+      color: #1D4ED8;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .block{
+      max-width: 980px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(11,18,32,0.10);
+      background: rgba(255,255,255,0.55);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .block h2{
+      margin: 0 0 10px;
+      color: #0B1220;
+      font-size: 18px;
+    }
+    .block p, .block li{
+      color: rgba(11,18,32,0.82);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .block ul{
+      margin: 0;
+      padding-left: 18px;
+    }
+    code{
+      font-size: 13px;
+    }
+    @media (max-width: 640px){
+      .meta{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .meta span,
+      .meta-link{
+        white-space: normal;
+      }
+    }
+  </style>
+</BaseLayout>

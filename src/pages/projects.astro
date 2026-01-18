@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Projects";
+const description = "Selected projects by Shruti Shetty";
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="pageHead">
+    <h1>Projects</h1>
+    <p class="sub">
+      A few builds I’m proud of — each one has a “why”, a design choice, and a learnings section.
+    </p>
+  </header>
+
+  <section class="grid">
+    <!-- Card 1 -->
+    <article class="card" style="--c: #3B82F6;">
+      <div class="badge">Agentic RAG • Finance</div>
+      <h2>Lumiq</h2>
+      <p>
+        Multi-agent investment analysis with grounded retrieval + structured BUY/SELL/HOLD output.
+      </p>
+      <div class="links">
+        <a href="https://huggingface.co/spaces/Shruti02222/ai-investment-analyst" target="_blank" rel="noreferrer">Live</a>
+        <a href="https://github.com/Shruti022/Finance_chatbot" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="/projects/lumiq">Case study →</a>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card" style="--c: #22C55E;">
+      <div class="badge">Search • Healthcare</div>
+      <h2>Clinical Trial Discovery Assistant</h2>
+      <p>
+        Disease-aware trial retrieval with explanations + safety filtering (no medical advice).
+      </p>
+      <div class="links">
+        <a href="https://clinical-trials-app-683022330686.us-central1.run.app/" target="_blank" rel="noreferrer">Live</a>
+        <a href="https://github.com/Shruti022/Healthcare-Chatbot" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="/projects/clinical-trials">Case study →</a>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card" style="--c: #A78BFA;">
+      <div class="badge">EDA • NYC Open Data</div>
+      <h2>NYC Housing Violations (EDA)</h2>
+      <p>
+        Exploratory analysis to understand housing violations + patterns across neighborhoods.
+      </p>
+      <div class="links">
+        <a href="https://shreyashetty2.github.io/edav_project/" target="_blank" rel="noopener noreferrer">Live</a>
+        <a href="https://github.com/shreyashetty2/edav_project" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/projects/nyc-housing">Case study →</a>
+      </div>
+    </article>
+
+
+  <!-- Card 4 -->
+  <article class="card" style="--c: #F59E0B;">
+    <div class="badge">Risk • Insurance</div>
+    <h2>Disaster Insurance Coverage Gaps</h2>
+    <p>
+      Python-based analysis of EM‑DAT disaster losses (2010–2025) to measure how much is insured vs total and how extreme losses behave in the tail.
+    </p>
+    <div class="links">
+      <a href="https://github.com/Shruti022/Insurance-Coverage-Gaps-in-Recent-Natural-Disasters/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/projects/disaster-insurance">Case study →</a>
+    </div>
+  </article>
+
+
+
+  </section>
+
+  <style>
+    .pageHead{
+      max-width: 980px;
+      margin: 0 auto 18px;
+    }
+    h1{
+      margin: 0 0 6px;
+      color: #0B1220;
+      font-size: clamp(28px, 2.2vw, 40px);
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 0;
+      color: rgba(11, 18, 32, 0.78);
+      max-width: 70ch;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+.card {
+  border-radius: 22px;
+  padding: 20px;
+  background: #020617; /* dark navy base */
+  color: rgba(248, 250, 252, 0.96);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(30, 64, 175, 0.55); /* subtle blue frame */
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+/* single, subtle tint */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    520px 260px at 10% 0%,
+    color-mix(in oklab, var(--c) 55%, transparent),
+    transparent 70%
+  );
+  opacity: 0.9;      /* stronger color */
+  pointer-events: none;
+}
+
+
+/* hover: only lift + shadow + border; gradient does NOT move */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.7);
+  border-color: color-mix(in oklab, var(--c) 65%, rgba(30, 64, 175, 0.8));
+}
+
+
+
+
+    .badge{
+      display: inline-block;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h2{
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+    }
+    .card p{
+      margin: 0 0 14px;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .links{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+.links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.links a:hover {
+  border-color: rgba(255,255,255,0.32);
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</BaseLayout>
